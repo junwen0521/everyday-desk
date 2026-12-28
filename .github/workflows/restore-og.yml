@@ -1,0 +1,26 @@
+name: Restore preview image
+on:
+  push:
+    branches: [main]
+    paths:
+      - assets/og.png.b64
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode the preview image exactly
+        run: |
+          base64 -d assets/og.png.b64 > assets/og.png
+          echo "4407dd2230c664f61ce43d87ac3442e7be8dba20ad240a5e5df96b2dbdf9c52c  assets/og.png" | sha256sum -c -
+      - name: Commit the binary image and remove the encoded copy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f assets/og.png.b64
+          git add assets/og.png
+          git diff --cached --quiet || git commit -m "Restore binary preview image"
+          git push
