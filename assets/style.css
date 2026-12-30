@@ -107,3 +107,26 @@ html[lang=en] h1{line-height:1.25}
  .header-top{flex-wrap:wrap;row-gap:6px}
  .languages{margin-left:auto}
 }
+
+/* Weekly habit tracker */
+.theme-habits{--accent:#65517d}
+.theme-habits .offer{background:#514263}
+.habit-item{padding:22px 0;border-top:1px solid var(--line)}
+.habit-item:last-child{padding-bottom:0}
+.habit-item .field{margin-bottom:14px}
+.habit-inputs{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:0 16px}
+.habit-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.habit-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;margin:0;padding:9px 2px;border:1px solid #b9b09e;border-radius:3px;background:var(--white);font-size:13px;font-weight:500;cursor:pointer;min-width:0}
+.habit-day input{width:20px;min-height:20px;height:20px;margin:0;padding:0;accent-color:#65517d;cursor:pointer}
+.habit-day:has(input:checked){background:#eee8f3;border-color:#65517d}
+#habitResult .result-row>span{min-width:0;overflow-wrap:anywhere}
+#habitResult .result-row>strong{flex-shrink:0;max-width:60%}
+@media(max-width:420px){
+ .habit-inputs{grid-template-columns:minmax(0,1fr) 100px;gap:0 10px}
+ .habit-inputs .field:last-child label{font-size:12px}
+ .habit-days{gap:3px}
+ .habit-day{padding:8px 0;font-size:12px;min-height:58px}
+}
+@media(max-width:350px){
+ .habit-inputs{grid-template-columns:1fr}
+}

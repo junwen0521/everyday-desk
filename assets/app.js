@@ -200,9 +200,27 @@ function titlesUpdate(){
  $('download').disabled=!val('titleText').trim();
  $('titleStatus').textContent=val('titleText').trim()?'':' '+t('needTitle');
 }
+function habitsUpdate(){
+ let counted=0,total=0,details='';
+ for(let i=0;i<3;i++){
+  const target=Number(val('habitTarget'+i));
+  const name=val('habitName'+i).trim()||t('habitName')+' '+(i+1);
+  let count=0;
+  for(let j=0;j<7;j++){
+   const c=$('habitCheck'+i+'_'+j);
+   if(c.checked)count++;
+   c.setAttribute('aria-label',t('habitDay'+j)+' — '+name);
+  }
+  total+=target;counted+=Math.min(count,target);
+  details+=row(name,num(count,0)+' / '+num(target,0)+(count>=target?' · '+t('habitDone'):''));
+ }
+ const pct=total?counted/total*100:0;
+ $('habitResult').innerHTML=big(t('habitTotal'),num(pct,1)+'%')+row(t('habitCount'),num(counted,0)+' / '+num(total,0))+details;
+ $('habitBar').style.width=pct+'%';
+}
 function update(){
  errors=[];controls.forEach(c=>c.removeAttribute('aria-invalid'));
- ({calendar:calendarUpdate,budget:budgetUpdate,reading:readingUpdate,travel:travelUpdate,titles:titlesUpdate}[D.page])();
+ ({calendar:calendarUpdate,budget:budgetUpdate,reading:readingUpdate,travel:travelUpdate,titles:titlesUpdate,habits:habitsUpdate}[D.page])();
  $('error').hidden=!errors.length;
  $('error').textContent=[...new Set(errors)].join(' ');
 }
@@ -260,6 +278,7 @@ document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',e
  const state={};
  controls.forEach((c,i)=>{
   if(D.page==='titles'&&['titleText','subtitle'].includes(c.id)&&c.value===initial[i].value)return;
+  if(D.page==='habits'&&c.id.startsWith('habitName')&&c.value===initial[i].value)return;
   state[c.id]={value:c.value,checked:c.checked};
  });
  try{sessionStorage.setItem('desk-drawer-transfer',JSON.stringify({page:D.page,state}));}catch{}
